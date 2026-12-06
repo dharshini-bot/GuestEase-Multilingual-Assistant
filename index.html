@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GuestEase | Guest House Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">G</div>
+            <div>
+                <h2>GuestEase</h2>
+                <small>Guest House Assistant</small>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#dashboard" class="active">▦ Dashboard</a>
+            <a href="#translator">◎ Language Assistant</a>
+            <a href="#guests">♙ Guest Management</a>
+            <a href="#requests">☷ Guest Requests</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span class="online-dot"></span>
+            Local system active
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1>GuestEase Dashboard</h1>
+                <p>Manage guest communication with ease.</p>
+            </div>
+            <div class="date" id="today"></div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard">
+            <div class="welcome">
+                <div>
+                    <span>WELCOME TO GUESTEASE</span>
+                    <h2>Better communication, better hospitality.</h2>
+                    <p>Manage guests, languages and service requests in one place.</p>
+                </div>
+                <div class="welcome-icon">🏨</div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <span>Total Guests</span>
+                    <h2 id="totalGuests">0</h2>
+                    <small>Registered guests</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Checked In</span>
+                    <h2 id="checkedGuests">0</h2>
+                    <small>Currently staying</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Pending Requests</span>
+                    <h2 id="pendingRequests">0</h2>
+                    <small>Needs attention</small>
+                </div>
+            </div>
+        </section>
+
+        <!-- LANGUAGE ASSISTANT -->
+        <section id="translator" class="panel">
+            <div class="section-heading">
+                <div>
+                    <h2>🌍 Language Assistant</h2>
+                    <p>Choose a phrase and display it in another language.</p>
+                </div>
+            </div>
+
+            <div class="translator-box">
+                <label for="phraseSelect">Select a guest-service phrase</label>
+
+                <select id="phraseSelect">
+                    <option value="welcome">Welcome to our guest house</option>
+                    <option value="room">Your room is ready</option>
+                    <option value="water">Would you like drinking water?</option>
+                    <option value="food">Would you like food?</option>
+                    <option value="help">How can I help you?</option>
+                    <option value="wifi">Here is the Wi-Fi password</option>
+                    <option value="checkout">Check-out time is 11 AM</option>
+                    <option value="thanks">Thank you for staying with us</option>
+                </select>
+
+                <label for="languageSelect">Translate into</label>
+
+                <select id="languageSelect">
+                    <option value="ta">Tamil</option>
+                    <option value="hi">Hindi</option>
+                    <option value="fr">French</option>
+                    <option value="es">Spanish</option>
+                    <option value="en">English</option>
+                </select>
+
+                <button id="translateButton">Translate Phrase</button>
+
+                <div class="translation-result">
+                    <span>TRANSLATED PHRASE</span>
+                    <h2 id="translatedText" aria-live="polite">
+                        விருந்தினர் மாளிகைக்கு உங்களை வரவேற்கிறோம்
+                    </h2>
+                    <button id="copyButton" class="copy-button">
+                        Copy Translation
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- GUEST MANAGEMENT -->
+        <section id="guests" class="panel">
+            <div class="section-heading">
+                <div>
+                    <h2>♙ Guest Management</h2>
+                    <p>Add and manage guest details.</p>
+                </div>
+            </div>
+
+            <form id="guestForm" class="form-grid">
+                <input type="text" id="guestName"
+                       placeholder="Guest name" required>
+
+                <input type="text" id="roomNumber"
+                       placeholder="Room number" required>
+
+                <select id="guestLanguage">
+                    <option value="English">English</option>
+                    <option value="Tamil">Tamil</option>
+                    <option value="Hindi">Hindi</option>
+                    <option value="French">French</option>
+                    <option value="Spanish">Spanish</option>
+                </select>
+
+                <button type="submit">+ Add Guest</button>
+            </form>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Guest</th>
+                            <th>Room</th>
+                            <th>Language</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="guestTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- REQUEST MANAGEMENT -->
+        <section id="requests" class="panel">
+            <div class="section-heading">
+                <div>
+                    <h2>☷ Guest Requests</h2>
+                    <p>Track and manage guest service requests.</p>
+                </div>
+            </div>
+
+            <form id="requestForm" class="form-grid">
+                <input type="text" id="requestGuest"
+                       placeholder="Guest name" required>
+
+                <select id="requestType">
+                    <option>Room Service</option>
+                    <option>Housekeeping</option>
+                    <option>Extra Towels</option>
+                    <option>Drinking Water</option>
+                    <option>Other</option>
+                </select>
+
+                <button type="submit">+ Add Request</button>
+            </form>
+
+            <div id="requestList" class="request-list"></div>
+        </section>
+
+        <footer>
+            GuestEase © 2026 | Multilingual Guest House Assistant
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
